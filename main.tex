@@ -1,0 +1,153 @@
+%%
+\documentclass[12pt, oneside, letterpaper]{book}
+%%
+%
+%%
+%%% DOCUMENT START
+\input{preamble} % Moved to another file for ease of updating
+\begin{document}
+%%
+%
+%%
+%%% Document Setup Settings
+%%
+\pagestyle{fancy} % Set the page style to "fancy"...
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead{}
+\fancyhead[R]{Page \thepage}
+\fancyfoot{} % clear all footer fields
+\renewcommand{\footrulewidth}{0.1pt}
+\fancyfoot[L]{Truman Science Center}
+\fancyfoot[C]{Significant Figures}
+\fancyfoot[R]{24 June 2026}
+%%
+%
+%% Title Set up
+ \styleTitle{Significant Figures}
+
+\section{Meaning Behind Significant Figures}
+
+Significant Figures are a standardized way to communicate the parts of data you are confident in. The rules for determining the number of Significant Figures after different mathematical operations are meant to determine which values you can be confident about in the final result. The number of Significant Figures comes directly from the measurement instrument.
+
+When reading an analog instrument like a ruler, graduated cylinder, or triple beam balance, you can be confident to more decimal place than the gradations on the instrument. Looking at the ruler below, the gradations represent values in the tenths place. When reading this ruler, we can estimate where our measurement falls between these gradations. If the measurement is about 80\% of the distance between two gradations, we would record an 8 in the hundredths place.
+
+The measurement shown on the ruler below is half way between the gradations for 2.8 and 2.9, we add a 5 in the hundredths place for a final measurement of 2.85. 
+
+\begin{tikzpicture}
+    \draw (-0.2,0) rectangle (18,1);
+    %% lower divisions
+    \foreach \x in {0,1,...,7}{
+    \draw (\x in,1) -- (\x in,0.5)node[below,scale=1]{\x};
+    }
+    \foreach \x in {0.1,0.2,...,6.9}{
+    \draw (\x in,1) -- (\x in,0.80);
+    }
+    \foreach \x in {0.5,1,...,6.5}{
+    \draw (\x in,1) -- (\x in,0.65);
+    }
+    \foreach \x in {2.85}{
+    \draw[color=magenta] (\x in,1.5) -- (\x in,0)node[below,scale=1]{measurement};
+    }
+\end{tikzpicture}
+
+\subsection{Addition/Subtraction Rule Example}
+Lets say you want to find the distance between two points, but you aren't able to use the same measurement instrument to measure the whole distance. One section of the distance is measured as 2.5 miles. The other section is measured with a far more precise instrument, which measures a distance of 1.245578 miles. 
+
+If we simply add these two values together, we find the distance is 3.745578 miles. This value implies that we are confident in all 7 digits in this measurement. However, Our first measurement only goes to the tenths place. We don't know anything about this first distance past the tenths place. Therefore, when we combine the two measurements we can't confidently say anything past the tenths place, so the value we can confidently report is 3.7 miles. 
+
+\subsection{Multiplication/Division Rule Example}
+Lets say we are adding 675 Sodium ions (\ce{Na+}) to 0.075 liters of water. We want to know the concentration of this solution in Sodium ions per liter of solution. We find the concentration by dividing the number of Sodium ions by the volume of the solution to obtain a value of 9000 $\frac{ \ce{Na+} \ ions}{L}$.Based on the rules for adding two values, we would report a value of 9000.000 $\frac{ \ce{Na+} \ ions}{L}$ since our volume is reported to the thousandths place. 
+
+Reporting a concentration of 9000.000 $\frac{\ce{Na+} \ ions}{L}$ would mean we are confident in all seven digits of this value which feels odd when neither of the values we started with have this many digits. When mulitplying or dividing two values, we need to determine the number of significant figures each number has. Our product/quotient will be rounded to have this lower number of significant figures. In this case our volume has two significant figures, so our answer should have two significant figures. The best way to communicate the number of significant figures in a measurement is with scientific notation, so we would report a concentration of \num{9.0e4} $\frac{\ce{Na+} \ ions}{L}$
+
+\subsubsection{Rounding}
+When dividing two values, there are often far more digits in the quotient than the number of significant digits we should have. 
+
+For example... 
+$\frac{55}{4.3} = 12.79069767$
+Each of the starting values has two significant digits, so our answer needs to have two significant digits, so we will round our value to two significant digits and report a value of 13.
+
+\subsection{Which digits are significant?}
+
+The usual rules for determining significant digits are as follows.
+
+\begin{enumerate}
+    \item Nonzero digits are always significant
+    \item Zeros between two nonzero digits are significant
+    \item Leading zeros are always insignificant
+    \item Trailing zeroes are significant if there is a decimal point present
+\end{enumerate}
+
+Generally...
+\begin{enumerate}
+    \item If the number is included when writing a number in scientific notation, it is a significant digit
+    \item If a zero gives you more information, it is significant. 
+\end{enumerate}
+
+ If we write the number eleven as 000011, the four zeros at the beginning don't give any new information. If we write the number one billion and eleven as 1000011, the four zeros in the middle provide information. Similarly, in the number 0.000011 only the two ones are significant. This shows up often in unit conversions where 0.000011 Liters can also be written as 11 micro Liters. Converting units doesn't change the number of significant digits, so both have two significant digits. 
+
+ If we write the number eleven million as 11000000, the six zeros are ambiguous as written. However, if we write 11 million as 11000000.00, the zeros after the decimal point imply that this value was measured to the hundredths place. When there are trailing zeros, the best way to communicate the number of Significant digits is with scientific notation. \num{1.1e7} communicates there are two significant digits while \num{1.100000000e7} communicates there are 10 significant digits.  
+
+\subsection{Examples}
+
+1. How many Significant figures do the numbers have? Is there are a more clear way to communicate the number of significant digits with scientific notation?
+
+a. 9.08   
+\begin{quote}
+    There are 3 significant digits. 
+\end{quote}
+
+b. 3200   
+\begin{quote}
+    There are 2 significant digits. This can be more clearly communicated by writing this as \num{3.2e4} 
+\end{quote}
+
+c. 0.00120   
+\begin{quote}
+    There are 3 significant digits. The leading zeros are not significant, but the trailing zero is. This number can be more clealy communicated by writing this as \num{1.2e-3}
+\end{quote}
+
+
+d. 001345.00
+\begin{quote}
+    There are 6 significant digits. The leading zeros are not significant, but the trailing zeros are. This number can be more clearly communicated by writing this as \num{1.34500e4}
+\end{quote}
+
+
+\newpage
+
+\section{Significant Figure Practice}
+\parskip = 2cm
+
+1) Determine the number of Significant Figures 
+
+a) $246.36$
+
+b) $1.007$
+
+c) $600000$
+
+d) $107.46$
+
+e) $0.00548$
+
+f) $834.689$
+
+g) $720$
+
+h) $13.600$
+
+i) $1.000$
+
+j) $0.573$
+
+k) $0.003$
+
+l) 
+
+
+
+
+
+
+\end{document}
