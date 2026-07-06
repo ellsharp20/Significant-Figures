@@ -113,15 +113,64 @@ d. 001345.00
     There are 6 significant digits. The leading zeros are not significant, but the trailing zeros are. This number can be more clearly communicated by writing this as \num{1.34500e4}
 \end{quote}
 
+\medskip
+
+2. Write the answers to the following math expressions with the correct number of significant digits.
+
+Underlined digits are not significant. 
+
+a. $0.105 \ + \ 2.15$
+\begin{quote}
+    We are adding two numbers, so we need to look at the smallest significant place value in each number. The lowest significant place value for $0.105$ is the thousandths place while the lowest significant place value for $2.15$ is the hundredths place. Our answer should only go to the hundredths place. 
+
+    $0.105 \ + \ 2.15 \ = 2.25\underline{5}$
+    
+    Round up the five to get a final answer of \boxed{$2.26$}
+\end{quote}
+
+b. $15.010 \ + \ 8.03$
+\begin{quote}
+    The lowest significant place value for $15.010$ is the thousandths place since trailing zeros after the decimal point are significant. The lowest significant place value for $8.03$ is the hundredths place. Our answer should only go to the hundredths place.
+\end{quote}
+\begin{align*}
+    15.010 + 8.03 \ = \ &23.04\underline{0}
+    \\
+    &\boxed{23.04}
+\end{align*}
+
+c. $2.5 \ * \ 6$
+\begin{quote}
+    When multiplying or dividing, we need to determine how many significant values are in each of the starting numbers. Our answer will have the lowest number of significant digits. $2.5$ has 2 significant digts, and $6$ has 1 significant digit. Our answer should only have one significant digit. 
+\begin{align*}
+    2.5 \ * \ 6 \ = \ 1\underline{5.0}
+\end{align*}
+    Rounding up the 5 gives us an answer of $20$. This value has an ambiguous number of significant figures, so we should write it in scientific notation as \boxed{\num{2e1}} 
+\end{quote}
+
+d. $\num{5.44e4} \ * \ 250$
+\begin{quote}
+    When multiplying or dividing, we need to determine how many significant values are in each of the starting numbers. Our answer will have the lowest number of significant digits. $\num{5.44e4}$ has 4 significant digts, and $250$ has a slightly ambiguous number of significant digits. We have to assume that trailing zeros that aren't after a decimal point are not significant. Therefore, $250$ has 2 significant digts and can be written in a less ambiguous form as $\num{2.5e2}$ Our answer should only have two significant digits.    
+\end{quote}
+\begin{align*}
+    \num{5.44e4} \ * \ 250 \ = \ & 13\underline{60000}
+\end{align*}
+\begin{quote}
+    Next, we need to round up because the first uncertain digit is a 6. We should also write our answer in scientific notation to reduce ambiguity. 
+\end{quote}
+\begin{align*}
+    \num{1.36e6}
+    \\
+    \Aboxed{\num{1.4e6}}
+\end{align*}
 
 \newpage
 
 \section{Significant Figure Practice}
-\parskip = 2cm
-
 1) Determine the number of Significant Figures 
 
+\begin{multicols}{2}
 a) $246.36$
+\parskip = 3cm
 
 b) $1.007$
 
@@ -143,11 +192,33 @@ j) $0.573$
 
 k) $0.003$
 
-l) 
+l) $00100050$
+\end{multicols}
+
+\newpage
+
+2) Perform the following operations, and report your answer with the correct number of significant digits.  
+\begin{multicols}{2}
+a) $35.1 \ + \ 9.25$
+\parskip = 4cm
 
 
+b) $4.567 \ - \ 1.23$
 
+c) $3.45 \ + \ 2.0 \ - \ 0.221$
 
+d) $3.45 \ + \ 2.0 \ - \ 0.221$
 
+e) $4.1 \ * \ 3.21$
 
+f) $\frac{3.45}{3.0} \ * \ 0.221$
+
+g) $22.345 \ * \ \frac{0.023}{3.1}$
+
+h) $3.2 \ + \ (32 \ * \ 2.13)$
+
+i) $(3.1 \ - \ 0.31) \ * \ \frac{\num{4.0e3}}{5.01}$
+
+j) $\frac{3.33}{11} \ * \ \frac{4.23}{3.0}$
+\end{multicols}
 \end{document}
